@@ -167,6 +167,38 @@ a:hover { color: #0e2e22; }
 
 .post-list li:last-child { border-bottom: 1px solid var(--line); }
 
+.blog-list li {
+  grid-template-columns: 7.6rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    "date title label"
+    "date summary summary";
+  align-items: start;
+}
+
+.blog-list time {
+  grid-area: date;
+  align-self: center;
+}
+
+.blog-list a {
+  grid-area: title;
+  min-width: 0;
+}
+
+.blog-list .label {
+  grid-area: label;
+  align-self: center;
+}
+
+.blog-list .post-summary {
+  grid-area: summary;
+  margin: 0.1rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.4;
+  min-width: 0;
+}
+
 .post-list time {
   color: var(--muted);
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -306,33 +338,94 @@ a.project-card:hover { border-color: var(--ink); }
   margin-top: 2.75rem;
 }
 
+/* Strip is one third the height of the previous 3/2 frame. */
 .photo-carousel-frame {
   position: relative;
   background: #ebe4d8;
   border: 1px solid var(--line);
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 9 / 2;
+  container-type: inline-size;
 }
 
-.photo-carousel-link {
+.photo-carousel-viewport {
+  --slide: 52cqw;
+  height: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+}
+
+.photo-carousel-track {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  width: max-content;
+  margin-left: calc(50% - (var(--slide) * 1.5));
+}
+
+.photo-carousel.is-ready .photo-carousel-track {
+  margin-left: 0;
+}
+
+.photo-carousel-track.is-animated {
+  transition: transform 0.45s ease;
+  pointer-events: none;
+}
+
+.photo-slide {
+  flex: 0 0 var(--slide);
+  width: var(--slide);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.18rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.photo-slide:focus-visible {
+  outline: none;
+}
+
+.photo-slide:focus-visible img {
+  outline: 2px solid var(--link);
+  outline-offset: -3px;
+}
+
+.photo-slide img {
+  display: block;
+  width: 100%;
+  height: 72%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.78;
+  background: #ebe4d8;
+  transition: height 0.45s ease, opacity 0.45s ease;
+}
+
+.photo-slide.is-current img {
+  height: 100%;
+  opacity: 1;
+}
+
+.photo-carousel.is-single .photo-carousel-frame {
+  overflow: hidden;
+}
+
+.photo-carousel.is-single .photo-carousel-link {
   position: absolute;
   inset: 0;
   display: block;
   color: inherit;
 }
 
-.photo-carousel-link img {
+.photo-carousel.is-single .photo-carousel-link img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
-  opacity: 1;
-  transition: opacity 0.45s ease;
-}
-
-.photo-carousel-link img.is-incoming {
-  opacity: 0;
-  transition: none;
 }
 
 .photo-carousel-meta {
@@ -394,6 +487,37 @@ a.project-card:hover { border-color: var(--ink); }
   margin: 2.75rem 0 0;
 }
 
+.home-posts,
+.writing-section {
+  margin-top: 2.4rem;
+}
+
+.page h1 + .writing-section {
+  margin-top: 1.25rem;
+}
+
+.home-posts h2,
+.writing-section h2 {
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.home-posts .post-list,
+.writing-section .post-list {
+  margin-top: 0.85rem;
+}
+
+.writing-section .lede {
+  margin: 0.45rem 0 0;
+}
+
+.empty-posts {
+  margin: 0.75rem 0 0;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -445,7 +569,8 @@ a.project-card:hover { border-color: var(--ink); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .photo-carousel-link img { transition: none; }
+  .photo-carousel-track.is-animated,
+  .photo-slide img { transition: none; }
 }
 
 @media (max-width: 680px) {
@@ -482,4 +607,19 @@ a.project-card:hover { border-color: var(--ink); }
   }
 
   .photo-carousel-meta { flex-wrap: wrap; }
+
+  .photo-carousel-viewport { --slide: 84cqw; }
+
+  .photo-carousel-viewport {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  }
+
+  .blog-list li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title label"
+      "summary summary"
+      "date date";
+  }
 }

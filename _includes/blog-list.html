@@ -1,0 +1,15 @@
+{%- assign blog_posts = site.pages | where_exp: "item", "item.blog == true" | sort: "date" | reverse -%}
+{%- if blog_posts.size > 0 -%}
+<ul class="post-list blog-list">
+  {%- for post in blog_posts -%}
+  <li>
+    <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    {%- if post.sample -%}<span class="label">Sample</span>{%- endif -%}
+    {%- if post.summary -%}<p class="post-summary">{{ post.summary }}</p>{%- endif -%}
+  </li>
+  {%- endfor -%}
+</ul>
+{%- else -%}
+<p class="lede empty-posts">No posts yet.</p>
+{%- endif -%}

@@ -18,30 +18,51 @@ permalink: /
   </div>
   {%- assign flickr = site.data.flickr %}
   {%- assign photos = flickr.photos %}
-  {%- if photos and photos.size > 0 %}
+  {%- if photos and photos.size > 1 %}
   {%- assign slide = photos.first %}
   {%- assign slide_title = slide.title | default: "Untitled photograph" %}
-  <section class="photo-carousel" id="photo-carousel" aria-label="Recent photos">
-    <div class="photo-carousel-frame">
-      <a class="photo-carousel-link" href="{{ slide.page }}">
-        <img
-          src="{{ slide.src }}"
-          alt="{{ slide_title | escape }}"
-          width="{{ slide.width | default: 1024 }}"
-          height="{{ slide.height | default: 683 }}"
-          decoding="async"
-          loading="lazy">
-        <span class="visually-hidden"> on Flickr</span>
-      </a>
+  {%- assign prev = photos.last %}
+  {%- assign next_photo = photos[1] %}
+  <section class="photo-carousel" id="photo-carousel" aria-label="Recent photos" aria-roledescription="carousel">
+    <div class="photo-carousel-frame" id="photo-carousel-frame">
+      <div class="photo-carousel-viewport">
+        <div class="photo-carousel-track">
+          <div class="photo-slide is-side is-prev" aria-hidden="true" data-index="{{ photos.size | minus: 1 }}">
+            <img
+              src="{{ prev.src }}"
+              alt=""
+              width="{{ prev.width | default: 1024 }}"
+              height="{{ prev.height | default: 683 }}"
+              decoding="async">
+          </div>
+          <a class="photo-slide is-current" href="{{ slide.page }}" data-index="0">
+            <img
+              src="{{ slide.src }}"
+              alt="{{ slide_title | escape }}"
+              width="{{ slide.width | default: 1024 }}"
+              height="{{ slide.height | default: 683 }}"
+              decoding="async">
+            <span class="visually-hidden"> on Flickr</span>
+          </a>
+          <div class="photo-slide is-side is-next" aria-hidden="true" data-index="1">
+            <img
+              src="{{ next_photo.src }}"
+              alt=""
+              width="{{ next_photo.width | default: 1024 }}"
+              height="{{ next_photo.height | default: 683 }}"
+              decoding="async">
+          </div>
+        </div>
+      </div>
     </div>
     <div class="photo-carousel-meta">
       <p class="photo-carousel-caption">{{ slide_title | escape }}</p>
-      <p class="photo-carousel-count" aria-hidden="true" hidden></p>
+      <p class="photo-carousel-count" aria-hidden="true">1 of {{ photos.size }}</p>
     </div>
     <div class="photo-carousel-controls" hidden>
-      <button type="button" class="photo-carousel-prev">Previous</button>
-      <button type="button" class="photo-carousel-pause" aria-pressed="false">Pause</button>
-      <button type="button" class="photo-carousel-next">Next</button>
+      <button type="button" class="photo-carousel-prev" aria-controls="photo-carousel-frame" aria-label="Previous photo">Previous</button>
+      <button type="button" class="photo-carousel-pause" aria-controls="photo-carousel-frame" aria-pressed="false">Pause</button>
+      <button type="button" class="photo-carousel-next" aria-controls="photo-carousel-frame" aria-label="Next photo">Next</button>
     </div>
     <p class="photo-carousel-more">
       <a href="{{ flickr.photostream | default: 'https://www.flickr.com/photos/188746755@N03/' }}">All photos on Flickr</a>
@@ -50,9 +71,36 @@ permalink: /
     <script type="application/json" id="photo-carousel-data">{{ photos | jsonify | replace: '<', '\u003c' }}</script>
   </section>
   <script src="{{ '/assets/js/flickr-carousel.js' | relative_url }}"></script>
+  {%- elsif photos and photos.size == 1 %}
+  {%- assign slide = photos.first %}
+  {%- assign slide_title = slide.title | default: "Untitled photograph" %}
+  <section class="photo-carousel is-single" aria-label="Recent photos">
+    <div class="photo-carousel-frame">
+      <a class="photo-carousel-link" href="{{ slide.page }}">
+        <img
+          src="{{ slide.src }}"
+          alt="{{ slide_title | escape }}"
+          width="{{ slide.width | default: 1024 }}"
+          height="{{ slide.height | default: 683 }}"
+          decoding="async">
+        <span class="visually-hidden"> on Flickr</span>
+      </a>
+    </div>
+    <div class="photo-carousel-meta">
+      <p class="photo-carousel-caption">{{ slide_title | escape }}</p>
+    </div>
+    <p class="photo-carousel-more">
+      <a href="{{ flickr.photostream | default: 'https://www.flickr.com/photos/188746755@N03/' }}">All photos on Flickr</a>
+    </p>
+  </section>
   {%- else %}
   <p class="photo-carousel-fallback">
     <a href="https://www.flickr.com/photos/188746755@N03/">Recent photos on Flickr</a>
   </p>
   {%- endif %}
+
+  <section class="home-posts" aria-labelledby="home-blog-heading">
+    <h2 id="home-blog-heading">Blog posts</h2>
+    {% include blog-list.html %}
+  </section>
 </div>

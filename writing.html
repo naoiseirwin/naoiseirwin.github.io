@@ -1,15 +1,27 @@
 ---
 layout: page
-title: Selected writings
+title: Writings
 permalink: /writing/
 ---
-<p class="lede">Newest first. Posts first published on the Proto blog are marked Proto.</p>
-<ul class="post-list">
-  {% for post in site.posts %}
-  <li>
-    <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-    {% if post.source == "proto" %}<span class="label">Proto</span>{% endif %}
-  </li>
-  {% endfor %}
-</ul>
+<section class="writing-section" aria-labelledby="blog-posts-heading">
+  <h2 id="blog-posts-heading">Blog posts</h2>
+  {% include blog-list.html %}
+</section>
+
+<section class="writing-section" aria-labelledby="past-posts-heading">
+  <h2 id="past-posts-heading">Past posts</h2>
+  <p class="lede">Newest first. Posts first published on the Proto blog are marked Proto.</p>
+  {%- if site.posts.size > 0 -%}
+  <ul class="post-list">
+    {% for post in site.posts %}
+    <li>
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      {% if post.source == "proto" %}<span class="label">Proto</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {%- else -%}
+  <p class="lede empty-posts">No past posts.</p>
+  {%- endif -%}
+</section>

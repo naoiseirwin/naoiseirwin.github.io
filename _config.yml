@@ -30,3 +30,12 @@ defaults:
       type: posts
     values:
       layout: post
+  # Blog posts are Markdown files in posts/. Chart PNGs live in that folder too.
+  # Older writing stays in _posts/ and is listed separately on the Writings page.
+  - scope:
+      path: "posts"
+      type: pages
+    values:
+      layout: post
+      blog: true
+      permalink: /posts/:basename/
